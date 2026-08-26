@@ -4,6 +4,12 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Configuracion local con credenciales (NUNCA subir) ###
+application-local.properties
+application-dev.properties
+*.local.properties
+.env
+
 ### STS ###
 .apt_generated
 .classpath

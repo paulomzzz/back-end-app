@@ -20,16 +20,15 @@ public class UsuarioController {
 
     @PostMapping("/registrar")
     public ResponseEntity<Map<String, Object>> registrar(@RequestBody Usuario usuario) {
-        // Ahora el service devuelve un Map con el mensaje
         Map<String, Object> respuesta = usuarioService.registrar(usuario);
 
-        // Si el mensaje contiene error o advertencia, retornamos 400
-        String mensaje = (String) respuesta.get("mensaje");
-        if (mensaje.contains("❌") || mensaje.contains("⚠️")) {
+        // El service indica el resultado con el flag booleano "ok".
+        // Es mas robusto que inspeccionar el texto del mensaje.
+        boolean ok = Boolean.TRUE.equals(respuesta.get("ok"));
+        if (!ok) {
             return ResponseEntity.badRequest().body(respuesta);
         }
 
-        // Si fue exitoso, devolvemos 200 OK
         return ResponseEntity.ok(respuesta);
     }
 
